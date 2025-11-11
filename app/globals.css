@@ -1,0 +1,197 @@
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56,189,248,0.08);
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border: #1f2937;
+  --radius: 0.75rem;
+  --shadow-soft: 0 18px 40px rgba(15,23,42,0.35);
+  --transition: 0.2s ease;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, -system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top, #111827 0, #020617 40%);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.todo-container {
+  width: 100%;
+  max-width: 720px;
+  background: radial-gradient(circle at top left, var(--accent-soft), transparent) border-box,
+              var(--card);
+  border-radius: 1.5rem;
+  padding: 2rem 2.4rem 2.2rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+}
+
+.todo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.todo-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.todo-title span {
+  font-size: 0.78rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(56,189,248,0.14);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.todo-counter {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.todo-subtitle {
+  margin: 0;
+  margin-bottom: 1.6rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.8rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(148,163,253,0.08);
+  background: radial-gradient(circle at top right, rgba(56,189,248,0.06), transparent);
+  transition: var(--transition);
+  font-size: 0.92rem;
+}
+
+.todo-item span.bullet {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 16px rgba(56,189,248,0.7);
+  flex-shrink: 0;
+}
+
+.todo-item span.text {
+  flex: 1;
+}
+
+.todo-item:hover {
+  border-color: rgba(56,189,248,0.35);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(15,23,42,0.55);
+}
+
+.nova-tarefa-form {
+  display: flex;
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+.nova-tarefa-input-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.nova-tarefa-input-wrapper label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.nova-tarefa-input {
+  padding: 0.6rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(6,8,16,0.92);
+  color: var(--text);
+  font-size: 0.9rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.nova-tarefa-input::placeholder {
+  color: #6b7280;
+}
+
+.nova-tarefa-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(56,189,248,0.32), 0 14px 32px rgba(15,23,42,0.9);
+  background: #020817;
+}
+
+.nova-tarefa-button {
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(to right, var(--accent), #22c55e);
+  color: #020817;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  box-shadow: 0 13px 26px rgba(56,189,248,0.55);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.nova-tarefa-button span.icon {
+  font-size: 1rem;
+}
+
+.nova-tarefa-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 40px rgba(15,23,42,0.9);
+  filter: saturate(1.15);
+}
+
+.nova-tarefa-erro {
+  font-size: 0.75rem;
+  color: #fca5a5;
+}
